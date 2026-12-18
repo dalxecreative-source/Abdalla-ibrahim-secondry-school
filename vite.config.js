@@ -1,3 +1,15 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-export default defineConfig({ plugins: [react()] });
+
+// GitHub Pages project-site URL path. Must match the repository name exactly.
+export default defineConfig({
+  base: "/Abdalla-ibrahim-secondry-school/",
+  esbuild: {
+    loader: "jsx",
+    include: /src\/.*\.js$/
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      loader: { ".js": "jsx" }
+    }
+  }
+});
